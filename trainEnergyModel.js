@@ -95,13 +95,19 @@ async function main() {
                 dee.duration_time,
                 dee.est_consumption,
                 dee.real_consumption,
-                dee.vessel_type,
-                dee.length,
-                dee.beam,
-                dee.gt,
-                dee.dw,
-                dee.estimated_teu
+
+                v.vessel_type,
+                v.length,
+                v.beam,
+                v.gt,
+                v.dw,
+                v.estimated_teu
+
             FROM daily_energy_estimates dee
+            LEFT JOIN port_calls pc
+                ON pc.id = dee.port_call_id
+            LEFT JOIN vessels v
+                ON v.mmsi = pc.mmsi
             WHERE dee.real_consumption IS NOT NULL
             AND dee.est_consumption IS NOT NULL
         `);
@@ -180,13 +186,19 @@ async function main() {
                 dee.port_call_id,
                 dee.duration_time,
                 dee.est_consumption,
-                dee.vessel_type,
-                dee.length,
-                dee.beam,
-                dee.gt,
-                dee.dw,
-                dee.estimated_teu
+
+                v.vessel_type,
+                v.length,
+                v.beam,
+                v.gt,
+                v.dw,
+                v.estimated_teu
+
             FROM daily_energy_estimates dee
+            LEFT JOIN port_calls pc
+                ON pc.id = dee.port_call_id
+            LEFT JOIN vessels v
+                ON v.mmsi = pc.mmsi
             WHERE dee.est_consumption IS NOT NULL
             AND dee.real_consumption IS NULL
         `);
