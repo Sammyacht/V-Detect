@@ -59,7 +59,7 @@ Responsible for:
 ## Features
 
 - IMO-based vessel lookup
-- Estimated fuel consumption calculation
+- Estimated energy consumption calculation
 - Random Forest prediction engine
 - Continuous learning workflow
 - Historical consumption analysis
