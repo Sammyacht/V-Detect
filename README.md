@@ -1,4 +1,4 @@
-# V-Detect - Vessel Fuel Consumption Prediction
+# V-Detect - Vessel Energy Consumption Prediction
 
 V-Detect is a machine learning project for estimating vessel energy consumption using historical vessel data, IMO information, average consumption statistics, and a continuously improving Random Forest model.
 
