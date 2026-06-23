@@ -192,25 +192,6 @@ async function main() {
             await db.query(`
                 INSERT INTO daily_energy_estimates (
                     port_call_id,
-
-                    mmsi,
-                    imo,
-
-                    term,
-                    port,
-                    berth,
-                    eta,
-                    etd,
-
-                    vessel_name,
-                    vessel_type,
-                    vessel_subtype,
-                    length,
-                    beam,
-                    gt,
-                    dw,
-                    estimated_teu,
-
                     date,
                     duration_time,
                     est_consumption,
@@ -219,30 +200,15 @@ async function main() {
                     co2
                 )
                 VALUES (
-                    ?, ?, ?,
-                    ?, ?, ?, ?, ?,
-                    ?, ?, ?, ?, ?, ?, ?, ?,
-                    CURDATE(), ?, ?, ?, NULL, ?
+                    ?,
+                    CURDATE(),
+                    ?,
+                    ?,
+                    ?,
+                    NULL,
+                    ?
                 )
                 ON DUPLICATE KEY UPDATE
-                    mmsi = VALUES(mmsi),
-                    imo = VALUES(imo),
-
-                    term = VALUES(term),
-                    port = VALUES(port),
-                    berth = VALUES(berth),
-                    eta = VALUES(eta),
-                    etd = VALUES(etd),
-
-                    vessel_name = VALUES(vessel_name),
-                    vessel_type = VALUES(vessel_type),
-                    vessel_subtype = VALUES(vessel_subtype),
-                    length = VALUES(length),
-                    beam = VALUES(beam),
-                    gt = VALUES(gt),
-                    dw = VALUES(dw),
-                    estimated_teu = VALUES(estimated_teu),
-
                     duration_time = VALUES(duration_time),
                     est_consumption = VALUES(est_consumption),
 
@@ -255,24 +221,6 @@ async function main() {
                     co2 = VALUES(co2)
             `, [
                 row.port_call_id,
-
-                row.mmsi ?? null,
-                row.imo ?? null,
-
-                row.term ?? null,
-                row.port ?? null,
-                row.berth ?? null,
-                row.eta ?? null,
-                row.etd ?? null,
-
-                row.vessel_name ?? null,
-                row.vessel_type ?? null,
-                row.vessel_subtype ?? null,
-                row.length ?? null,
-                row.beam ?? null,
-                row.gt ?? null,
-                row.dw ?? null,
-                row.estimated_teu ?? null,
 
                 durationMinutes,
                 estConsumption.toFixed(2),
